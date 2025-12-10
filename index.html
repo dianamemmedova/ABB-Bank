@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABB Bank</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+     <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">ABB Bank</a>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#ferdi">Fərdi</a></li>
+                    <li><a href="#biznes">Biznes</a></li>
+                    <li><a href="#haqqimizda">Haqqımızda</a></li>
+                    <li><a href="#investor">İnvestorlarla əlaqə</a></li>
+                </ul>
+                <button class="mobile-menu-btn" id="menuBtn">☰</button>
+            </nav>
+        </div>
+    </header>
+
+    <section class="slider-section">
+        <div class="slide active"><div class="slide-content container" ><h2>Nağd Kredit</h2><p>Təcili pul ehdiyacınız üçün sərfəli kreditlərə müraciət edin</p><a href="#calc" class="slide-btn">Sifariş edin</a></div></div>
+        <div class="slide"><div class="slide-content container"><h2>DigiCard</h2><p>Kartınızı onlayn sifariş edin və bütün fürsətlərdən hyaralanın</p><a href="#" class="slide-btn">Davam et</a></div></div>
+    </section>
+
+    <div class="container" id="calc" style="margin-top: 50px;">
+        <h1 class="calculator-title">İndi hesablayın</h1>
+        <div class="calc-tabs">
+            <div class="tab-label" onclick="showTab('tab1')">Kredit</div>
+            <div class="tab-label active" onclick="showTab('tab2')">Depozit</div>
+            <div class="tab-label" onclick="showTab('tab3')">Avtomobil</div>
+            <div class="tab-label" onclick="showTab('tab4')">İpoteka</div>
+        </div>
+
+        <div id="tab1" class="calc-grid">
+            <div class="calc-inputs">
+                <div class="input-group">
+                    <div class="input-label"><span>Məbləğ</span><span><span id="k-m">10000</span> ₼</span></div>
+                    <input type="range" id="k-mebleg" min="300" max="50000" value="10000" step="100" class="slider">
+                    <div class="input-range"><span>300 ₼</span><span>50000 ₼</span></div>
+                </div>
+                <div class="input-group">
+                    <div class="input-label"><span>Müddət</span><span><span id="k-mud">12</span> ay</span></div>
+                    <input type="range" id="k-muddet" min="3" max="59" value="12" class="slider">
+                    <div class="input-range"><span>3 ay</span><span>59 ay</span></div>
+                </div>
+                <div class="input-group">
+                    <div class="input-label"><span>Faiz</span><span><span id="k-f">12</span> %</span></div>
+                    <input type="range" id="k-faiz" min="10" max="30" value="12" step="0.1" class="slider">
+                    <div class="input-range"><span>10 %</span><span>30 %</span></div>
+                </div>
+            </div>
+            <div class="calc-result">
+                <div class="result-card">
+                    <div>Aylıq ödəniş</div>
+                    <div class="result-amount"><span id="k-ay">888.49</span> ₼</div>
+                    <button class="result-btn">Müraciət et</button>
+                     <p style="text-align: center; margin-top: 15px; font-size: 14px; opacity: 0.8;">İlkin hesablama</p>
+                    
+                </div>
+            </div>
+        </div>
+
+        <div id="tab2" class="calc-grid active">
+            <div class="calc-inputs">
+                <div class="input-group" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; ;">
+                    <div class="toggle-switch">
+                        <button class="toggle-btn period-btn active" data-period="month">Hər ay</button>
+                        <button class="toggle-btn period-btn" data-period="year">Hər il</button>
+                    </div>
+                    <div class="toggle-switch">
+                        <button class="toggle-btn currency-btn active" data-currency="AZN">AZN</button>
+                        <button class="toggle-btn currency-btn" data-currency="USD">USD</button>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <div class="input-label"><span>Məbləğ</span><span><span id="d-m">10000</span> <span id="d-curr">₼</span></span></div>
+                    <input type="range" id="d-mebleg" min="300" max="3000000" value="10000" step="100" class="slider">
+                    <div class="input-range"><span>300 <span id="d-curr-min">₼</span></span><span>3000000 <span id="d-curr-max">₼</span></span></div>
+                </div>
+
+                <div class="input-group">
+                    <div class="input-label" style="margin-bottom: 20px;"><span>Müddət</span></div>
+                    <div class="rate-buttons period-buttons">
+                        <button class="rate-btn dep-month-btn active" data-month="3">3</button>
+                        <button class="rate-btn dep-month-btn" data-month="6">6</button>
+                        <button class="rate-btn dep-month-btn" data-month="12">12</button>
+                        <button class="rate-btn dep-month-btn" data-month="18">18</button>
+                        <button class="rate-btn dep-month-btn" data-month="24">24</button>
+                        <button class="rate-btn dep-month-btn" data-month="36">36</button>
+                    </div>
+                </div>
+            </div>
+            <div class="calc-result">
+                <div class="result-card deposit-result-card">
+                    <div style="text-align: center;">Ümumi qazanc</div>
+                    <div class="result-amount"><span id="d-qaz">200.00</span> <span id="d-result-curr">₼</span></div>
+                    <div class="result-details">
+                        <div class="result-detail-item">
+                            <div>Hər ay ödənilən faiz</div>
+                            <div><span id="d-ay">66.67</span> <span id="d-result-curr2">₼</span></div>
+                        </div>
+                        <div class="result-detail-item">
+                            <div>Faiz dərəcəsi</div>
+                            <div><span id="d-faiz">8</span> %</div>
+
+                            
+                        </div>
+                        
+                    </div>
+                    <p style="text-align: center; margin-top: 15px; font-size: 14px; opacity: 0.8;">İlkin hesablama</p>
+                </div>
+            </div>
+        </div>
+
+
+        <div id="tab3" class="calc-grid">
+            <div class="calc-inputs">
+                <div class="input-group" style="margin-bottom: 20px;">
+                    <div style="display: table;  margin-bottom: 20px;padding: 3px; background-color:  #f5f5f5; border-radius: 20px; ">
+                        <button class="car-type-btn active" data-type="elektrik">Elektrik</button>
+                        <button class="car-type-btn" data-type="hibrid">Hibrid</button>
+                        <button class="car-type-btn" data-type="diger">Digər</button>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <div class="input-label"><span>Avtomobilin qiyməti</span><span><span id="a-q">50000</span> ₼</span></div>
+                    <input type="range" id="a-qiymet" min="300" max="500000" value="50000" step="500" class="slider">
+                    <div class="input-range"><span>300 ₼</span><span>500000 ₼</span></div>
+                </div>
+                <div class="input-group">
+                    <div class="input-label"><span>İlkin ödəniş faizi</span><span><span id="a-i">20</span> %</span></div>
+                    <input type="range" id="a-ilkin" min="10" max="90" value="20" step="1" class="slider">
+                    <div class="input-range"><span>10 %</span><span>90 %</span></div>
+                </div>
+                <div class="input-group">
+                    <div class="input-label"><span>Kredit müddəti</span><span><span id="a-mud">24</span> ay</span></div>
+                    <input type="range" id="a-muddet" min="3" max="60" value="24" class="slider">
+                    <div class="input-range"><span>3 ay</span><span>60 ay</span></div>
+                </div>
+            </div>
+            <div class="calc-result">
+                <div class="result-card">
+                    <div>Aylıq kredit ödənişi</div>
+                    <div class="result-amount"><span id="a-ay">1920.52</span> ₼</div>
+                    <div class="result-details">
+                        <div class="result-row"><span>Kredit məbləği</span><span><span id="a-kr">40000</span> ₼</span></div>
+                        <div class="result-row"><span>İllik faiz dərəcəsi</span><span><span id="a-faiz">14</span> %</span></div>
+                        <div class="result-row"><span>Komissiya (0.5%, min 20 AZN)</span><span><span id="a-kom">200</span> ₼</span></div>
+                        <div class="result-row"><span>Ümumi ödəniş</span><span><span id="a-umumi">46092.48</span> ₼</span></div>
+                    </div>
+                    <button class="result-btn">Davam et</button>
+                    <p style="text-align: center; margin-top: 15px; font-size: 14px; opacity: 0.8;">İlkin hesablama</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab4" class="calc-grid">
+            <div class="calc-inputs">
+                <div class="input-group">
+                    <div class="input-label"><span>Kredit məbləği</span><span><span id="i-m">100000</span> ₼</span></div>
+                    <input type="range" id="i-mebleg" min="1" max="500000" value="100000" step="1000" class="slider">
+                    <div class="input-range"><span>1 ₼</span><span>500000 ₼</span></div>
+                </div>
+                <div class="input-group">
+                    <div class="input-label"><span>Müddət</span><span><span id="i-mud">12</span> il</span></div>
+                    <input type="range" id="i-muddet" min="1" max="25" value="12" class="slider">
+                    <div class="input-range"><span>1 il</span><span>25 il</span></div>
+                </div>
+                <div class="input-group">
+                    <div class="input-label" style="margin-bottom: 10px;"><span>İllik faiz dərəcəsi</span></div>
+                    <div class="rate-buttons">
+                        <button class="rate-btn ipoteka-rate-btn" data-rate="4">4%</button>
+                        <button class="rate-btn ipoteka-rate-btn" data-rate="7">7%</button>
+                        <button class="rate-btn ipoteka-rate-btn active" data-rate="8">8%</button>
+                        <button class="rate-btn ipoteka-rate-btn" data-rate="11">11%</button>
+                        <button class="rate-btn ipoteka-rate-btn" data-rate="12">12%</button>
+                        <button class="rate-btn ipoteka-rate-btn" data-rate="13">13%</button>
+                    </div>
+                </div>
+            </div>
+            <div class="calc-result">
+                <div class="result-card">
+                    <div>Aylıq kredit ödənişi</div>
+                    <div class="result-amount"><span id="i-ay">875.53</span> ₼</div>
+                    <div class="result-details">
+                        <div class="result-row"><span>Kredit məbləği</span><span><span id="i-m-display">100000</span> ₼</span></div>
+                        <div class="result-row"><span>İllik faiz dərəcəsi</span><span><span id="i-f-display">8</span> %</span></div>
+                    </div>
+                    <button class="result-btn">Davam et</button>
+                    <p style="text-align: center; margin-top: 15px; font-size: 14px; opacity: 0.8;">İlkin hesablama</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="currency-section">
+            <div class="rates-card">
+                <h3>Valyuta məzənnələri</h3>
+                <p style="font-size: 10px; margin-bottom: 25px;">Son yenilənmə 10.12.2025</p><hr>
+                <div class="rate-row" style="margin-top: 20px;"><div>Valyuta</div><div> Alış</div><div> Satış</div></div>
+                <div class="rate-row"><div>USD</div><div>1.6970</div><div>1.7020</div></div>
+                <div class="rate-row"><div>EUR</div><div>1.9415</div><div>2.0108</div></div>
+                <div class="rate-row"><div>RUB</div><div>1.9415</div><div>2.0108</div></div>
+                <div class="rate-row"><div>TRY</div><div>1.9415</div><div>2.0108</div></div>
+            </div>
+            <div class="converter-card">
+                <h3 style="line-height: 1.8;">Valyuta Konvertoru</h3>
+                <div class="converter-inputs">
+                    <div class="currency-input">
+                        <input type="number" id="pul1" value="1">
+                        <select id="val1"><option value="1">AZN</option><option value="1.7">USD</option></select>
+                    </div>
+                    <button class="swap-btn" onclick="swap()">⇅</button>
+                    <div class="currency-input">
+                        <input type="number" id="pul2" readonly>
+                        <select id="val2"><option value="1.7">USD</option><option value="1">AZN</option></select>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+
+    <section class="features">
+        <div class="features-cont">
+            <h1>Maliyyə məsələlərinizə qayğı göstəririk</h1>
+            <div class="features-div">
+                <div>
+                    <h2>Pulun effektiv idarə edilməsi</h2>
+                    <p>Gələcəyinizi etibarlı təhlükəsizlik həllərimizlə qoruyun.</p>
+                    <button>Daha çox</button>
+                    <img src="img/features-1.png" alt="">
+                </div>
+                <div>
+                    <h2>Gələcək üçün planlar</h2>
+                    <p>Gələcək planlarınız və ehtiyaclarınız üçün sizə uyğun maliyyə dəstəyi alın</p>
+                    <button>Daha çox</button>
+                    <img src="img/features-2.png" alt="">
+                </div>
+                <div>
+                    <h2>Maliyyə təhlükəsizliyi</h2>
+                    <p>Pulunuzu dələduzlardan qorumaq üçün bu tövsiyələrə əməl edin</p>
+                    <button>Daha çox</button>
+                    <img src="img/features-3.png" alt="">
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+      <section>
+    <div class="join-us">
+        <div class="join-info">
+            <h1>Gələcəyinizi ABB ilə qurun!</h1>
+            <p>Maraqlı fürsətləri araşdırın, karyeranızı inkişaf etdirin və təsir göstərin. Bu gün ABB Karyera Platformasında yenilikçi komandamıza qoşulun!</p>
+            <button>Bizə qatılın</button>
+        </div>
+        <div class="join-img">
+            <img src="img/join.png" alt="">
+        </div>
+    </div>
+</section>
+
+    <section class="news-section">
+        <h2 style="margin-top: 40px;">Ən aktual xəbərlər</h2>
+        <div class="news-grid">
+            <div class="news-card">
+                <div class="news-image"><img src="img/xeber1.png" alt=""></div>
+                <div class="news-content">
+                    <div class="news-date">04.12.2025</div>
+                    <h3>"İlin bankı" ABB oldu!</h3>
+                </div>
+            </div>
+            <div class="news-card">
+                <div class="news-image" ><img src="img/xeber2.png" alt=""></div>
+                <div class="news-content">
+                    <div class="news-date">03.12.2025</div>
+                    <h3>ABB sahibkarlığın maliyyələşdirilməsi sahəsində Mərkəzi Asiyanın ən yaxşı banklarındandır!</h3>
+                </div>
+            </div>
+            <div class="news-card">
+                <div class="news-image"><img src="img/xeber3.jpg" alt=""></div>
+                <div class="news-content">
+                    <div class="news-date">02.12.2025</div>
+                    <h3>ABB-də gələcəyin bankçılığını qarşılayın – səsli süni intellekt köməkçisi</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+ 
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Fərdi</h4>
+                    <ul>
+                        <li><a href="#">Bütün kreditlər</a></li>
+                        <li><a href="#">Kartlar</a></li>
+                        <li><a href="#">Əmanətlər</a></li>
+                        <li><a href="#">Hesablar</a></li>
+                        <li><a href="#">İpoteka</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Biznes</h4>
+                    <ul>
+                        <li><a href="#">Korporativ</a></li>
+                        <li><a href="#">Kiçik və orta biznes</a></li>
+                        <li><a href="#">Mikro fərdi sahibkar</a></li>
+                        <li><a href="#">İnternet Bankçılıq</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Haqqımızda</h4>
+                    <ul>
+                        <li><a href="#">Bank haqqında</a></li>
+                        <li><a href="#">Rəhbərlik</a></li>
+                        <li><a href="#">Karyera</a></li>
+                        <li><a href="#">Hesabatlar</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Əlaqə</h4>
+                    <p>Tel: <a href="tel:0124930091">+994 12 493 00 91</a></p>
+                    <p>Ünvan: 67, Nizami küç., AZ1005 Bakı, Azərbaycan</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© ABB Bank 2025 - İlin Bankı</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="app.js"></script>
+</body>
+</html>
